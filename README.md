@@ -1,4 +1,4 @@
-# Delta Force Garena
+# Delta Force Ga
 
 > **⚠️ WARNING**: This project is **Windows-only** and targets Windows APIs, kernel drivers, and process injection. All development, building, and testing require a Windows environment with the Windows Driver Kit (WDK) installed. It cannot be built or run on macOS or Linux.
 
