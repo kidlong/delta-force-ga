@@ -1,0 +1,73 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Windows build + test (MSVC)
+  # ---------------------------------------------------------------------------
+  windows-msvc:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -S . -DBUILD_DRIVER=OFF -DBUILD_TESTS=ON -A x64
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload DLL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: delta_force_dll
+          path: build/bin/Release/delta_force.dll
+
+  # ---------------------------------------------------------------------------
+  # Cross-compile sanity check on Ubuntu (logic tests only, no Win32 APIs)
+  # ---------------------------------------------------------------------------
+  linux-logic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
+
+      - name: Configure CMake (logic tests only)
+        run: cmake -B build -S . -DBUILD_DRIVER=OFF -DBUILD_TESTS=ON
+
+      - name: Build tests
+        run: cmake --build build
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+  # ---------------------------------------------------------------------------
+  # Python injector lint / syntax check
+  # ---------------------------------------------------------------------------
+  python-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pyflakes
+
+      - name: Syntax check
+        run: python -m py_compile injector/inject.py
+
+      - name: Static check
+        run: pyflakes injector/inject.py || true

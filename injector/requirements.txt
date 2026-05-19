@@ -1,0 +1,7 @@
+# Delta Force Garena - Python Injector Dependencies
+# Python 3.8+ required
+# No external pip packages required for core functionality (uses stdlib).
+# Listed here for documentation and future extensions.
+
+pywin32>=306; platform_system=="Windows"
+psutil>=5.9.0; platform_system=="Windows"

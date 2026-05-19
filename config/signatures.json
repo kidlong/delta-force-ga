@@ -1,0 +1,14 @@
+{
+  "game_version": "auto",
+  "modules": {
+    "render_hook": [
+      "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 41 8B F0",
+      "E8 ? ? ? ? 48 8D 0D ? ? ? ? E8"
+    ]
+  },
+  "offsets": {
+    "local_player": 0,
+    "camera_matrix": 0,
+    "entity_list": 0
+  }
+}

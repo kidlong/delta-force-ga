@@ -1,0 +1,31 @@
+{
+  "anti_detect_level": 2,
+  "process_name": "DeltaForce.exe",
+  "features": {
+    "esp_enabled": true,
+    "aimbot_enabled": false,
+    "wallhack": true,
+    "bypass_dse": true,
+    "hide_from_debugger": true,
+    "enable_code_integrity": true,
+    "enable_timing_checks": true,
+    "enable_vm_check": true
+  },
+  "anti_cheat": {
+    "extra_blacklist": [
+      "CustomAC.exe",
+      "MonitorTool.exe"
+    ],
+    "auto_exit_on_detect": false
+  },
+  "hooks": {
+    "frame_skip_threshold_ms": 16.67,
+    "polymorphic_seed_offset": 18988,
+    "hook_jitter_range_ms": [5, 15]
+  },
+  "shared_memory": {
+    "name": "\\DeltaForce_SyncBuf",
+    "size_bytes": 65536,
+    "entity_queue_max": 2048
+  }
+}
